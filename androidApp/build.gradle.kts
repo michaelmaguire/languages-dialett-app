@@ -48,6 +48,11 @@ android {
         }
     }
     buildTypes {
+        debug {
+            // its own app on the phone, beside the one from Google Play (signed with another key)
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
         release {
             // R8: removes unused code and optimises the rest, so the app starts much faster than a debug build
             isMinifyEnabled = true
