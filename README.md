@@ -22,7 +22,7 @@ pages and PDFs are rendered from, so the app shows exactly what they do; correct
 After a build there (`pipeline/build_all.sh`), refresh the app's copy and commit it:
 
 ```bash
-scripts/update-data.sh
+make update-data
 ```
 
 ## Build and run

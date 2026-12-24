@@ -4,7 +4,7 @@ Everything the store listing needs, ready to paste or upload, and the Play Conso
 
 | What | Where |
 |---|---|
-| App Bundle to upload | `androidApp/build/outputs/bundle/release/androidApp-release.aab` (build it as below) |
+| App Bundle to upload | `androidApp/build/outputs/bundle/release/dialett-da-rogn-<version>-<code>.aab` (build it as below) |
 | Title, short and full description, English and Italian | `fastlane/metadata/android/{en-US,it-IT}/*.txt` |
 | Icon 512×512, feature graphic 1024×500, 6 phone screenshots | `fastlane/metadata/android/{en-US,it-IT}/images/` |
 | Privacy policy | https://www.michaelmaguire.ca/dialett-da-rogn/privacy/ (source: `dialett-da-rogn/privacy/index.html` in michaelmaguire-ca-website); also linked from the app's start screen. `PRIVACY.md` here is the same text |
@@ -18,10 +18,37 @@ Signed with the upload key named in `~/.gradle/gradle.properties` (`dialett.rele
 `dialett.release.storePassword`, `dialett.release.keyAlias`), never in this repository:
 
 ```bash
-./gradlew :shared:testAndroidHostTest :androidApp:bundleRelease
+make release-bundle
 ```
 
-Each upload to Play needs a higher `versionCode` in `androidApp/build.gradle.kts` (1 for the first).
+It needs a clean git tree, runs the tests, builds in the `android-dev` container, checks that the bundle is
+signed with the upload key Play accepts, and prints the path of the file to upload.
+
+## A new version
+
+1. In languages-dialett, build and commit (`pipeline/build_all.sh`). Then, here:
+
+   ```bash
+   make update-data
+   ```
+
+2. Raise `versionCode` (Play refuses one it has seen) and `versionName` in `androidApp/build.gradle.kts`, and
+   write `fastlane/metadata/android/{en-US,it-IT}/changelogs/<versionCode>.txt` (500 characters at most).
+   If the number of words changed much, correct it in both `full_description.txt`.
+3. Commit, then build:
+
+   ```bash
+   make release-bundle
+   ```
+
+4. In Play Console, **Test and release > Production > Create new release**: upload the `.aab`, paste the two
+   changelogs as release notes (`<en-US>…</en-US>` and `<it-IT>…</it-IT>`), then Next, Save, and send it for
+   review in **Publishing overview**. If the descriptions changed, paste them in the store listing too.
+5. Tag it and push it to GitHub, for F-Droid:
+
+   ```bash
+   make release-tag
+   ```
 
 ## Play Console
 
