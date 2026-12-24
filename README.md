@@ -40,6 +40,13 @@ Install on an emulator or a phone with USB or wireless debugging on:
 adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
 ```
 
+To use the optimised build on a phone before it's on Google Play, as a separate app called *Dialett preview*
+(connect the phone with `adb` first; uninstall it like any other app):
+
+```bash
+make phone-install
+```
+
 Or open the folder in Android Studio and run `androidApp`. A release build (`:androidApp:assembleRelease`,
 `:androidApp:bundleRelease`) is signed only where `~/.gradle/gradle.properties` names a signing key
 (see `androidApp/build.gradle.kts`); elsewhere it comes out unsigned, which is what F-Droid builds.
