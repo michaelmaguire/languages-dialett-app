@@ -71,7 +71,7 @@ fun DictionaryScreen(lib: Library, nav: Navigator) {
             val hits = remember(query) { lib.index.search(query, setOf(Kind.WORD)) }
             if (hits.isEmpty()) Text("No word matches “$query”.", Modifier.padding(16.dp), color = MaterialTheme.colorScheme.outline)
             LazyColumn {
-                items(hits, key = { it.destination.toString() }) { h ->
+                items(hits, key = { it.id }) { h ->
                     val i = (h.destination as Destination.Word).entry
                     WordRow(entries[i]) { nav.open(h.destination) }
                 }

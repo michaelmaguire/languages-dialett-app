@@ -38,7 +38,7 @@ fun TopicListScreen(lib: Library, nav: Navigator) {
         } else {
             val hits = remember(query) { lib.index.search(query, setOf(Kind.EXPRESSION)) }
             LazyColumn {
-                items(hits, key = { it.destination.toString() }) { h ->
+                items(hits, key = { it.id }) { h ->
                     ListRow(h.title, h.subtitle, { nav.open(h.destination) }, detail = h.detail)
                 }
             }

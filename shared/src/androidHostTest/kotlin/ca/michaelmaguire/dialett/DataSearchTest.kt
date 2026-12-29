@@ -51,6 +51,16 @@ class DataSearchTest {
     }
 
     @Test
+    fun everyResultHasItsOwnId() {
+        // the lists use the id as their key, and crash if two rows have the same one: paragraphs side by side
+        // in the grammar have the same title and destination (crash in 1.0 and 1.1, reported 2026-12-29)
+        val hits = listOf("where", "a", "e", "noun", "plural", "verb").map { lib.index.search(it) }
+        assertTrue(hits.any { h -> h.groupBy { Triple(it.kind, it.destination, it.title) }.any { it.value.size > 1 } },
+            "no search here has two results with the same title and destination: the test no longer tests anything")
+        for (h in hits) assertEquals(h.size, h.distinctBy { it.id }.size)
+    }
+
+    @Test
     fun anExpressionListsItsWords() {
         val words = lib.wordsIn("In boca al lüf").map { it.first }
         assertTrue(words.any { "lüf" in it }, words.toString())

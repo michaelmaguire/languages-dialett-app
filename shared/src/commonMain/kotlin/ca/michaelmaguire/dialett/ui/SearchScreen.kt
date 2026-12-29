@@ -94,7 +94,7 @@ fun SearchScreen(lib: Library, nav: Navigator) {
                 val hits = groups[kind] ?: continue
                 val shown = if (filter == Filter.ALL) hits.take(PREVIEW) else hits
                 item(key = "h-$kind") { SectionHeader("${kind.title} (${hits.size})") }
-                items(shown, key = { "$kind/${it.destination}/${it.title}" }) { HitRow(it, nav) }
+                items(shown, key = { it.id }) { HitRow(it, nav) }
                 if (shown.size < hits.size) item(key = "more-$kind") {
                     Text(
                         "Show all ${hits.size} ${kind.title.lowercase()}",

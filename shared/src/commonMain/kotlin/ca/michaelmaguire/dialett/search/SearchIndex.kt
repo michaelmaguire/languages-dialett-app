@@ -20,8 +20,11 @@ enum class Kind(val title: String) {
 /**
  * One result. title: what was found (the word, verb form or expression); subtitle: its translation;
  * detail: where (region, tense and person, grammar chapter); snippet: for grammar, the text around the match.
+ * id: different for every result of a search, and the same for the same result in the next one. Lists use it as
+ * their key: several paragraphs of a grammar chapter can have the same title and destination.
  */
 data class Hit(
+    val id: Int,
     val kind: Kind,
     val title: String,
     val subtitle: String,
@@ -152,10 +155,10 @@ class SearchIndex(data: AppData) {
         val tokens = q.split(' ').filter { it.isNotEmpty() }
         if (tokens.isEmpty()) return emptyList()
         val hits = ArrayList<Hit>()
-        for (d in docs) {
+        for ((id, d) in docs.withIndex()) {
             if (d.kind !in kinds) continue
             val score = score(d, q, tokens) ?: continue
-            hits += Hit(d.kind, d.title, d.subtitle, d.detail, d.destination, score,
+            hits += Hit(id, d.kind, d.title, d.subtitle, d.detail, d.destination, score,
                 if (d.snippets) snippet(d, tokens.first()) else "")
         }
         hits.sortWith(compareByDescending<Hit> { it.score }.thenBy { it.kind }.thenBy { it.title.length })
