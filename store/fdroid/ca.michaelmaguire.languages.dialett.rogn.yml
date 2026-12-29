@@ -13,14 +13,14 @@ RepoType: git
 Repo: https://github.com/michaelmaguire/languages-dialett-app.git
 
 Builds:
-  - versionName: '1.0'
-    versionCode: 1
-    commit: a3c046f1b67975371d5e9ffe9056f4c2579b85f6
+  - versionName: '1.1.1'
+    versionCode: 3
+    commit: 5f323af4faa0d3a8d502ed34b9caccc1ae608ad6
     subdir: androidApp
     gradle:
       - yes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: '1.0'
-CurrentVersionCode: 1
+CurrentVersion: '1.1.1'
+CurrentVersionCode: 3
