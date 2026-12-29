@@ -1,0 +1,1 @@
+Corregge un arresto anomalo dell’app quando una ricerca trovava più paragrafi della stessa sezione di grammatica, per esempio “where”.
